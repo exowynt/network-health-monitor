@@ -7,7 +7,6 @@
 #include <thread>
 #include <sqlite3.h>
 #include <fstream>
-#include <sstream>
 // ------------------------------------------------------------
 // Execute a SQL statement that doesn't return data (INSERT, UPDATE, CREATE)
 // ------------------------------------------------------------
