@@ -52,8 +52,28 @@ The internet at home feels unreliable and sometimes can be slow, but we lack obj
 - No cloud dependencies; all components run locally.
 - Development environment: SSH from Windows PC, Git for version control.
 
+## Speed Test Integration (In Progress)
+
+A separate Python service will periodically run the Ookla CLI speed test and will store the results in a new table.
+
+### Database Concept (speed_tests)
+
+```sql
+CREATE TABLE IF NOT EXISTS speed_tests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    timestamp TEXT NOT NULL,
+    download_mbps REAL,
+    upload_mbps REAL,
+    latency_ms REAL,
+    server_name TEXT,
+    server_id INTEGER,
+    success INTEGER NOT NULL,
+    error_message TEXT,
+    raw_json TEXT
+);
+```
 ## Future Roadmap
-- Speed test (upload/download bandwidth measurement).
+- Speed test (upload/download, maybe bufferbloat measurement. IN PROGRESS).
 - Physical status LED or OLED display.
 - SMS/Discord alert integration.
 - Automated ISP outage reports.
