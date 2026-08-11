@@ -21,7 +21,7 @@ A **Raspberry Pi-based platform** that continuously monitors internet latency, p
 
 ```mermaid
 graph LR
-    A[C++ Collector<br/>runs every 10s] -->|INSERT| B[(SQLite Database)]
+    A[C++ Collector<br/> runs every 10s] -->|INSERT| B[(SQLite Database)]
     B -->|SELECT| C[Python Flask API]
     C -->|JSON| D[Web Dashboard<br/>HTML/JS/Chart.js]
     D -->|Browser| E[User]
